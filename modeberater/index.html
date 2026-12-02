@@ -1,72 +1,72 @@
 <!doctype html>
-<html lang="de">
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Finde ein Outfit nach Anlass, Stil und Budget mit Links zu den konkreten Produkten.">
+    <meta name="description" content="Find an outfit for your occasion, style and budget, with direct links to each item.">
     <meta name="theme-color" content="#f6f1e9">
-    <title>Modeberater · Outfit nach Anlass</title>
+    <title>Outfit Adviser · What to wear?</title>
     <link rel="stylesheet" href="styles.css">
     <script type="module" src="app.mjs"></script>
 </head>
 <body>
     <header class="top">
         <div class="shell top-inner">
-            <a class="wordmark" href="./">Modeberater<span aria-hidden="true">.</span></a>
-            <nav aria-label="Seitennavigation"><a href="#beratung">Outfit-Beratung</a><a href="#produktdaten">Produktdaten</a></nav>
+            <a class="wordmark" href="./">Outfit Adviser<span aria-hidden="true">.</span></a>
+            <nav aria-label="Site navigation"><a href="#beratung">Outfit advice</a><a href="#produktdaten">Product details</a></nav>
         </div>
     </header>
 
     <main class="shell">
         <section class="hero" aria-labelledby="page-title">
             <div class="hero-copy">
-                <h1 id="page-title">Was ziehe<br>ich an?</h1>
-                <p>Ein Look für deinen Anlass. Mit Preisen und direkten Links zu den Shops.</p>
-                <a class="hero-link" href="#beratung">Outfit zusammenstellen</a>
+                <h1 id="page-title">What to<br>wear?</h1>
+                <p>Find a look for your occasion, with prices and direct links to each item.</p>
+                <a class="hero-link" href="#beratung">Find an outfit</a>
             </div>
-            <img class="hero-image" src="editorial.png" alt="Editorial-Aufnahme eines Mannes in brauner Jacke und heller Strickware" fetchpriority="high">
+            <img class="hero-image" src="editorial.png" alt="A man wearing a brown jacket over a light knit top" fetchpriority="high">
         </section>
 
-        <section id="beratung" class="studio" aria-label="Outfit-Beratung">
+        <section id="beratung" class="studio" aria-label="Outfit advice">
             <form id="brief" class="brief">
-                <h2>Dein Anlass</h2>
-                <label for="occasion">Wofür suchst du einen Look?</label>
+                <h2>Your preferences</h2>
+                <label for="occasion">Occasion</label>
                 <select id="occasion" name="occasion">
-                    <option value="dinner" selected>Abendessen</option>
-                    <option value="office">Büro</option>
-                    <option value="everyday">Alltag</option>
+                    <option value="dinner" selected>Dinner</option>
+                    <option value="office">Office</option>
+                    <option value="everyday">Everyday</option>
                 </select>
 
-                <label for="style">Welcher Stil passt zu dir?</label>
+                <label for="style">Style</label>
                 <select id="style" name="style">
-                    <option value="minimal" selected>Schlicht</option>
-                    <option value="casual">Lässig</option>
-                    <option value="refined">Elegant</option>
+                    <option value="minimal" selected>Minimal</option>
+                    <option value="casual">Casual</option>
+                    <option value="refined">Refined</option>
                 </select>
 
-                <label for="budget">Maximales Budget</label>
+                <label for="budget">Maximum budget</label>
                 <div class="budget-input">
                     <input id="budget" name="budget" type="number" value="150" min="1" max="2500" step="0.01" required>
                     <span aria-hidden="true">€</span>
                 </div>
-                <button type="submit" class="primary">Outfit vorschlagen</button>
+                <button type="submit" class="primary">Suggest an outfit</button>
             </form>
 
             <section id="results" class="results" aria-labelledby="look-title">
                 <div class="result-heading">
-                    <div><h2 id="look-title">Dein Outfit</h2><p id="look-meta" class="look-meta" hidden></p></div>
-                    <div id="total" class="total" hidden><span>Gesamtpreis</span><strong id="look-price"></strong><small>zzgl. Versand</small></div>
+                    <div><h2 id="look-title">Your outfit</h2><p id="look-meta" class="look-meta" hidden></p></div>
+                    <div id="total" class="total" hidden><span>Outfit total</span><strong id="look-price"></strong><small>excl. shipping</small></div>
                 </div>
                 <p id="notice" class="notice" role="status" hidden></p>
                 <div id="outfit" class="outfit-grid"></div>
                 <p id="reason" class="reason" hidden></p>
-                <button id="alternative" type="button" class="secondary" hidden>Neuen Look vorschlagen</button>
+                <button id="alternative" type="button" class="secondary" hidden>Suggest another look</button>
             </section>
         </section>
 
         <footer id="produktdaten" class="product-note">
-            <p><strong>Zu den Produktdaten.</strong> Kuratierte Herrenmode. Die Kleidungsbilder sind Stilillustrationen. Preise sind Katalogwerte aus der Recherche vom 2. Dezember 2026. Aktuelle Preise, Größen und Verfügbarkeit stehen auf den verlinkten Shopseiten.</p>
-            <p>Abschlussprojekt Frontiers of AI <span aria-hidden="true">·</span> <a href="modeberater-workflow.json" download>n8n-Workflow herunterladen</a></p>
+            <p><strong>About the catalog.</strong> Curated menswear with illustrative clothing images. Reference prices were recorded on 2 December 2026. Check each retailer for current prices, sizes and availability.</p>
+            <p>Frontiers of AI final project <span aria-hidden="true">·</span> <a href="modeberater-workflow.json" download>Download the n8n workflow</a></p>
         </footer>
     </main>
 
@@ -77,7 +77,7 @@
                 <div class="card-meta"><span class="category"></span><span class="shop"></span></div>
                 <h3></h3>
                 <div class="card-line"><span class="colour"></span><strong class="card-price"></strong></div>
-                <a class="shop-link" target="_blank" rel="noopener noreferrer">Zum Produkt</a>
+                <a class="shop-link" target="_blank" rel="noopener noreferrer">View item</a>
                 <button class="swap" type="button"></button>
             </div>
         </article>

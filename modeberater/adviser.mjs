@@ -1,15 +1,15 @@
 import { catalog } from './catalog.mjs';
 
 export const slots = ['top', 'bottom', 'shoes'];
-export const slotNames = { top: 'Oberteil', bottom: 'Hose', shoes: 'Schuhe' };
-export const occasions = { everyday: 'Alltag', office: 'Büro', dinner: 'Abendessen' };
-export const styles = { minimal: 'Schlicht', casual: 'Lässig', refined: 'Elegant' };
+export const slotNames = { top: 'Top', bottom: 'Trousers', shoes: 'Shoes' };
+export const occasions = { everyday: 'Everyday', office: 'Office', dinner: 'Dinner' };
+export const styles = { minimal: 'Minimal', casual: 'Casual', refined: 'Refined' };
 
 // Used by the browser and embedded verbatim in the n8n Code node.
 export function createAdviser(products) {
     const slots = ['top', 'bottom', 'shoes'];
-    const labels = { everyday: 'Alltag', office: 'Büro', dinner: 'Abendessen' };
-    const styleLabels = { minimal: 'schlichten', casual: 'lässigen', refined: 'eleganten' };
+    const occasions = ['everyday', 'office', 'dinner'];
+    const styleLabels = { minimal: 'minimal', casual: 'casual', refined: 'refined' };
     const byId = new Map(products.map(product => [product.id, product]));
 
     function outfits(occasion, style, budget, fixed = []) {
@@ -35,7 +35,7 @@ export function createAdviser(products) {
 
     function recommend(raw = {}) {
         const { occasion, style, budget, action = 'look', slot, current, previous } = raw ?? {};
-        if (!Object.hasOwn(labels, occasion) || !Object.hasOwn(styleLabels, style) || !Number.isSafeInteger(budget) || budget < 100 || budget > 250000) {
+        if (!occasions.includes(occasion) || !Object.hasOwn(styleLabels, style) || !Number.isSafeInteger(budget) || budget < 100 || budget > 250000) {
             return { ok: false, code: 'invalid-request' };
         }
 
@@ -68,17 +68,19 @@ export function createAdviser(products) {
 
         const [top, bottom, shoes] = choice.items;
         const context = {
-            everyday: 'Für den Alltag ist der Look unkompliziert und gut kombinierbar.',
-            office: 'Fürs Büro wirkt der Look gepflegt und zurückhaltend.',
-            dinner: 'Für ein Abendessen setzt der Look auf eine ruhige Kombination.',
+            everyday: 'This look is easy to wear and pair with everyday basics.',
+            office: 'This look is polished and understated for the office.',
+            dinner: 'This look keeps the palette understated for dinner.',
         }[occasion];
         const changed = excluded ? choice.items.find(item => item.slot === slot) : null;
+        const topColor = top.color.toLowerCase();
+        const bottomColor = bottom.color.toLowerCase();
         const pairing = top.color === bottom.color
-            ? `${top.name} und ${bottom.name} bilden eine einheitliche Basis in ${top.color}.`
-            : `${top.name} in ${top.color} und ${bottom.name} in ${bottom.color} setzen einen Farbkontrast.`;
+            ? `The top and trousers create a coordinated base in ${topColor}.`
+            : `The ${topColor} top contrasts with the ${bottomColor} trousers.`;
         const reason = changed
-            ? `${changed.name} in ${changed.color} passt zum ${styleLabels[style]} Look. Die beiden anderen Teile bleiben im Outfit.`
-            : `${context} ${pairing} Dazu passen ${shoes.name} in ${shoes.color}.`;
+            ? `The new choice in ${changed.color.toLowerCase()} suits the ${styleLabels[style]} look. The other two pieces stay the same.`
+            : `${context} ${pairing} The shoes complete the look in ${shoes.color.toLowerCase()}.`;
 
         return { ok: true, itemIds: choice.items.map(item => item.id), total: choice.total, key: choice.key, reason };
     }

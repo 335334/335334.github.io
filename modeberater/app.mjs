@@ -4,9 +4,9 @@ import { occasions, recommend, slotNames, slots, styles } from './adviser.mjs';
 const $ = id => document.getElementById(id);
 const form = $('brief');
 const products = new Map(catalog.map(product => [product.id, product]));
-const number = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' });
+const number = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' });
 const euros = cents => number.format(cents / 100);
-const swapLabels = { top: 'Oberteil tauschen', bottom: 'Hose tauschen', shoes: 'Schuhe tauschen' };
+const swapLabels = { top: 'Swap top', bottom: 'Swap trousers', shoes: 'Swap shoes' };
 
 const state = { result: null, request: null, seen: [], busy: false, remote: false };
 
@@ -54,7 +54,7 @@ function render(result, source = '') {
         fragment.querySelector('.card-price').textContent = euros(product.price);
         const link = fragment.querySelector('.shop-link');
         link.href = product.url;
-        link.setAttribute('aria-label', `${product.name} bei ${product.shop} ansehen`);
+        link.setAttribute('aria-label', `View ${product.name.toLowerCase()} at ${product.shop}`);
         const swap = fragment.querySelector('.swap');
         swap.id = `swap-${product.slot}`;
         swap.textContent = swapLabels[product.slot];
@@ -91,13 +91,13 @@ async function ask(request) {
 }
 
 function feedbackFor(error) {
-    if (error.code === 'no-more') return 'Du hast alle passenden Kombinationen für diese Auswahl gesehen.';
+    if (error.code === 'no-more') return 'You have seen every outfit that matches these preferences.';
     if (error.code === 'no-swap') {
-        return error.minimum ? `Mit den beiden anderen Stücken kostet die günstigste Alternative ${euros(error.minimum)}.`
-            : 'Für dieses Teil gibt es im Katalog gerade keine passende Alternative.';
+        return error.minimum ? `With the other two items kept, the cheapest alternative brings the total to ${euros(error.minimum)}.`
+            : 'There is no suitable replacement for this item in the catalog.';
     }
-    if (error.code === 'no-outfit' && error.minimum) return `Das günstigste vollständige Outfit für diesen Anlass liegt bei ${euros(error.minimum)}.`;
-    return 'Prüfe deine Auswahl und gib ein Budget zwischen 1 € und 2.500 € ein.';
+    if (error.code === 'no-outfit' && error.minimum) return `The lowest-priced outfit for this occasion costs ${euros(error.minimum)}.`;
+    return 'Check your preferences and enter a budget between €1 and €2,500.';
 }
 
 async function run(action, slot) {
@@ -121,7 +121,7 @@ async function run(action, slot) {
             state.seen.push(answer.key);
             render(answer, source);
             if (slot) {
-                notice(`${slotNames[slot]} ausgetauscht. Neuer Gesamtpreis ${euros(answer.total)}.`);
+                notice(`${slotNames[slot]} swapped. New total ${euros(answer.total)}.`);
             }
         } else {
             if (action === 'look') render(null);
@@ -139,7 +139,7 @@ form.addEventListener('submit', event => {
     run('look');
 });
 form.addEventListener('input', () => {
-    if (!state.busy) notice(changed() && state.result ? 'Mit „Outfit vorschlagen“ wendest du deine neuen Vorgaben an.' : '');
+    if (!state.busy) notice(changed() && state.result ? 'Select “Suggest an outfit” to apply your new preferences.' : '');
     updateButtons();
 });
 $('alternative').addEventListener('click', () => run('alternate'));
