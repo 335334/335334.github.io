@@ -4,7 +4,11 @@
 
 Choose an occasion, style and budget to get a complete outfit with direct product links. Individual items can be swapped while keeping the rest of the outfit.
 
-[Open the live demo](https://335334.github.io/modeberater/) · [View the Unit 6 gallery](https://335334.github.io/unit.html?unit=6)
+[Open Outfit Adviser in Gemini Canvas](https://share.gemini.google/F0hhR51rKMUB) (Google account)
+
+Choose a look first. In the Canvas Photo Studio, use the built-in sample photo to try the recommended outfit.
+
+[Browser demo with 2D preview](https://335334.github.io/modeberater/) · [View the Unit 6 gallery](https://335334.github.io/unit.html?unit=6)
 
 This repository is the course website for **MMI5194**, taught by **Prof. Pin Luarn**
 at the **Pforzheim University MBA program**, Winter Term 2026.
