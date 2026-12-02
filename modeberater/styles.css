@@ -84,13 +84,35 @@ h2 { font-size: clamp(1.85rem, 3.6vw, 3.1rem); line-height: 1.03; letter-spacing
 .swap:hover, .secondary:hover { background: #f0e2d5; }
 .reason { margin-top: .85rem; border-left: 2px solid #74444c; padding: .4rem 0 .4rem .8rem; color: #4b3b38; font-size: .93rem; }
 .secondary { margin-top: .75rem; border-color: #bb9e99; color: var(--plum); background: transparent; }
+.result-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1rem; margin-top: .75rem; }
+.result-actions .secondary { margin-top: 0; }
+.result-actions a, .comparison-intro a { color: var(--plum); font-size: .88rem; font-weight: 650; text-underline-offset: .2em; }
 .notice { margin-bottom: .7rem; border: 1px solid #d5b29d; padding: .55rem .7rem; background: #f7e7d8; color: #4e2a35; font-size: .91rem; }
+
+.comparison { display: grid; grid-template-columns: minmax(12rem, .34fr) minmax(0, 1fr); gap: clamp(1.1rem, 3vw, 2.35rem); align-items: start; margin-top: clamp(2.2rem, 6vw, 4.8rem); padding-top: clamp(1.3rem, 4vw, 3rem); border-top: 1px solid var(--trim); }
+.comparison-intro p { margin-block: .72rem .8rem; max-width: 29rem; color: var(--muted); font-size: .93rem; }
+.comparison-looks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.55rem, 2vw, 1.2rem); }
+.comparison-card { min-width: 0; background: var(--surface); border: 1px solid var(--trim); }
+.comparison-photo { position: relative; overflow: hidden; aspect-ratio: 3 / 4; background: #dfcbb5; }
+.comparison-photo img { display: block; position: absolute; top: 0; left: 0; width: 200%; height: 100%; }
+.comparison-card[data-frame="right"] img { left: -100%; }
+.comparison-content { padding: clamp(.62rem, 2vw, 1.18rem); }
+.comparison-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .42rem .65rem; margin-bottom: .56rem; }
+.comparison-heading h3 { font-family: Georgia, serif; font-size: clamp(1.07rem, 2.5vw, 1.8rem); line-height: 1.06; letter-spacing: -.047em; font-weight: 400; }
+.comparison-price { color: var(--plum); line-height: 1.1; }
+.comparison-price span { display: block; color: var(--muted); font-size: .71rem; }
+.comparison-price strong { display: block; margin-top: .16rem; font-family: Georgia, serif; font-size: clamp(1rem, 2vw, 1.43rem); font-weight: 400; white-space: nowrap; }
+.comparison-products { margin: 0; padding: 0; list-style: none; }
+.comparison-products li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .04rem .42rem; padding-block: .43rem; border-top: 1px solid var(--trim); font-size: .85rem; }
+.comparison-products a { color: var(--plum); text-underline-offset: .16em; }
+.comparison-products span { color: var(--muted); white-space: nowrap; }
+
 .product-note { padding: .85rem 0 1.25rem; margin-top: 1.7rem; border-top: 1px solid var(--trim); color: var(--muted); font-size: .875rem; }
 .product-note p + p { margin-top: .32rem; }
 .product-note strong, .product-note a { color: var(--ink); }
 
 @media (max-width: 58rem) {
-    .studio { grid-template-columns: 1fr; }
+    .studio, .comparison { grid-template-columns: 1fr; }
     .brief { display: grid; gap: .15rem .65rem; grid-template-columns: 1fr 1fr; }
     .brief h2 { grid-column: 1 / -1; margin-bottom: .3rem; }
     .brief label { align-self: center; }
@@ -99,6 +121,8 @@ h2 { font-size: clamp(1.85rem, 3.6vw, 3.1rem); line-height: 1.03; letter-spacing
 
 @media (max-width: 38rem) {
     .top-inner { min-height: 3.8rem; }
+    .top nav { justify-content: flex-end; gap: .62rem; }
+    .top nav a { font-size: .83rem; }
     .top nav a:last-child { display: none; }
     .hero { display: flex; flex-direction: column; min-height: 0; margin-top: .85rem; }
     .hero-image { position: static; width: 100%; height: clamp(10rem, 58vw, 18rem); object-position: 50% 23%; }

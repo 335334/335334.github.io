@@ -12,6 +12,48 @@ const budgetStatus = $('budget-status');
 
 const state = { result: null, request: null, seen: [], busy: false, remote: false };
 
+function renderComparison() {
+    const gallery = $('compare-outfits');
+    if (!gallery) return;
+
+    const examples = [
+        {
+            title: 'Everyday casual', frame: 'left', itemIds: ['dry-tee', 'cargo', 'sneaker'],
+            description: 'The model wears a dark green T-shirt, olive cargo trousers and white sneakers.',
+        },
+        {
+            title: 'Refined evening', frame: 'right', itemIds: ['cream-shirt', 'greige-pleated', 'citytray'],
+            description: 'The same model wears a cream shirt, greige tailored trousers and brown leather Derby shoes.',
+        },
+    ];
+
+    for (const example of examples) {
+        const items = example.itemIds.map(id => products.get(id));
+        const card = $('comparison-card').content.cloneNode(true);
+        card.querySelector('article').dataset.frame = example.frame;
+        card.querySelector('img').alt = example.description;
+        card.querySelector('h3').textContent = example.title;
+        card.querySelector('.comparison-price strong').textContent = euros(items.reduce((total, item) => total + item.price, 0));
+        const list = card.querySelector('ul');
+
+        for (const item of items) {
+            const row = document.createElement('li');
+            const link = document.createElement('a');
+            link.href = item.url;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.textContent = item.name;
+            link.setAttribute('aria-label', `View ${item.name.toLowerCase()} at ${item.shop}`);
+            const price = document.createElement('span');
+            price.textContent = euros(item.price);
+            row.append(link, price);
+            list.append(row);
+        }
+
+        gallery.append(card);
+    }
+}
+
 function readForm() {
     return { occasion: $('occasion').value, style: $('style').value, budget: Math.round($('budget').valueAsNumber * 100) };
 }
@@ -164,6 +206,7 @@ for (const button of budgetPresets) {
 $('alternative').addEventListener('click', () => run('alternate'));
 const catalogSize = $('catalog-size');
 if (catalogSize) catalogSize.textContent = `${catalog.length} items across ${new Set(catalog.map(product => product.shop)).size} shops.`;
+renderComparison();
 
 if (['127.0.0.1', 'localhost'].includes(location.hostname)) {
     try {
