@@ -1,1 +1,2 @@
-Hark Pro live run with a Pforzheim Home panel, a Taiwan bubble-tea market project and a tested weekly sales specialty.
+Hark Pro panel, German bike-sharing market report and Weekly Report skill
+https://335334.github.io/assets/unit6_3_bike_sharing_report.pdf
