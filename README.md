@@ -1,5 +1,11 @@
 # MMI5194 — AI Applications Course Site
 
+## Frontiers of AI final project · Outfit Adviser (6.11)
+
+Choose an occasion, style and budget to get a complete outfit with direct product links. Individual items can be swapped while keeping the rest of the outfit.
+
+[Open the live demo](https://335334.github.io/modeberater/) · [View the Unit 6 gallery](https://335334.github.io/unit.html?unit=6)
+
 This repository is the course website for **MMI5194**, taught by **Prof. Pin Luarn**
 at the **Pforzheim University MBA program**, Winter Term 2026.
 
