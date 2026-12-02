@@ -1,2 +1,2 @@
-Outfit Adviser recommends a complete outfit based on the occasion, style and budget. Swap individual items and open their product pages directly.
+Outfit Adviser matches occasion and style to 32 items across nine shops. Compare budgets, discover different looks and swap individual items with direct links to retailers.
 https://335334.github.io/modeberater/
