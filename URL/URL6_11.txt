@@ -1,2 +1,2 @@
-Outfit Adviser matches occasion and style to 32 items across nine shops. Compare budgets, discover different looks and swap individual items with direct links to retailers.
+Outfit Adviser matches occasion and budget to 32 items across nine shops. It includes alternatives, item swaps and a side-by-side wardrobe comparison inspired by Unit 4.4.
 https://335334.github.io/modeberater/
