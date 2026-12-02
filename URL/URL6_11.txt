@@ -1,2 +1,2 @@
-Modeberater – Outfit-Empfehlungen nach Anlass, Stil und Budget mit gezieltem Artikelaustausch und direkten Shoplinks.
+Outfit Adviser recommends a complete outfit based on the occasion, style and budget. Swap individual items and open their product pages directly.
 https://335334.github.io/modeberater/
