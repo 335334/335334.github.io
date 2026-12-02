@@ -751,9 +751,7 @@
         }
 
         // Probe pic/unit{N}_1.*, _2.*... in parallel (HEAD requests are cheap),
-        // then keep the contiguous run starting at 1. This used to check images one
-        // at a time, awaiting a full image download for each probe before starting
-        // the next — slow, especially over a real network connection.
+        // then display every available assignment in numerical order.
         async function generateImages() {
             const unit = unitInfo[currentUnit];
             images = [];
@@ -766,7 +764,7 @@
             );
 
             for (const { i, src } of checks) {
-                if (!src) break; // stop at the first gap to preserve ordering
+                if (!src) continue;
                 images.push({
                     src: src,
                     index: i,
