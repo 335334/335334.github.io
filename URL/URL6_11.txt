@@ -1,2 +1,2 @@
-Outfit Adviser matches occasion and budget to 32 items across nine shops. It includes outfit alternatives, item swaps, a Unit 4.4 comparison and a browser-based 2D preview using your own photo.
+Outfit Adviser matches occasion and budget to 44 items across nine shops. Try the recommended look with a photo in Gemini Canvas, or use the browser demo for the outfit advice and 2D preview.
 https://335334.github.io/modeberater/
