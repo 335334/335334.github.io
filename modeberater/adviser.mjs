@@ -1,4 +1,4 @@
-import { catalog } from './catalog.mjs';
+import { catalog } from './catalog.mjs?v=2';
 
 export const slots = ['top', 'bottom', 'shoes'];
 export const slotNames = { top: 'Top', bottom: 'Trousers', shoes: 'Shoes' };

@@ -1,5 +1,5 @@
-import { catalog } from './catalog.mjs';
-import { occasions, recommend, slotNames, slots, styles } from './adviser.mjs';
+import { catalog } from './catalog.mjs?v=2';
+import { occasions, recommend, slotNames, slots, styles } from './adviser.mjs?v=2';
 
 const $ = id => document.getElementById(id);
 const form = $('brief');
@@ -8,6 +8,7 @@ const number = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EU
 const euros = cents => number.format(cents / 100);
 const swapLabels = { top: 'Swap top', bottom: 'Swap trousers', shoes: 'Swap shoes' };
 const budgetPresets = [...form.querySelectorAll('[data-budget]')];
+const budgetStatus = $('budget-status');
 
 const state = { result: null, request: null, seen: [], busy: false, remote: false };
 
@@ -45,7 +46,7 @@ function render(result, source = '') {
 
     $('look-price').textContent = euros(result.total);
     const remaining = state.request.budget - result.total;
-    $('budget-status').textContent = remaining ? `${euros(remaining)} under budget` : 'At your budget';
+    if (budgetStatus) budgetStatus.textContent = remaining ? `${euros(remaining)} under budget` : 'At your budget';
     $('look-meta').textContent = `${occasions[state.request.occasion]} · ${styles[state.request.style]} · Budget ${euros(state.request.budget)}${source ? ` · ${source}` : ''}`;
     $('reason').textContent = result.reason;
     for (const id of result.itemIds) {
@@ -161,7 +162,8 @@ for (const button of budgetPresets) {
     });
 }
 $('alternative').addEventListener('click', () => run('alternate'));
-$('catalog-size').textContent = `${catalog.length} items across ${new Set(catalog.map(product => product.shop)).size} shops.`;
+const catalogSize = $('catalog-size');
+if (catalogSize) catalogSize.textContent = `${catalog.length} items across ${new Set(catalog.map(product => product.shop)).size} shops.`;
 
 if (['127.0.0.1', 'localhost'].includes(location.hostname)) {
     try {
