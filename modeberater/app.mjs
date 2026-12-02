@@ -1,6 +1,7 @@
 import { catalog } from './catalog.mjs?v=2';
 import { occasions, recommend, slotNames, slots, styles } from './adviser.mjs?v=2';
-import { mountTryOn } from './try-on.mjs?v=2';
+import { mountTryOn } from './try-on.mjs?v=3';
+import { garmentTile } from './wardrobe-preview.mjs?v=2';
 
 const $ = id => document.getElementById(id);
 const form = $('brief');
@@ -98,11 +99,11 @@ function render(result, source = '') {
         const product = products.get(id);
         const fragment = $('product-card').content.cloneNode(true);
         const art = fragment.querySelector('.card-image');
-        const expanded = product.illustration >= 12;
-        const tile = expanded ? product.illustration - 12 : product.illustration;
-        art.classList.toggle('expanded', expanded);
-        art.style.setProperty('--tile-x', `${(tile % 4) * 100 / 3}%`);
-        art.style.setProperty('--tile-y', `${Math.floor(tile / 4) * 100 / (expanded ? 3 : 2)}%`);
+        const { source, column, top, height } = garmentTile(product.illustration);
+        art.style.setProperty('--tile-sheet', `url('${source}.png')`);
+        art.style.setProperty('--tile-height', `${100 / height}%`);
+        art.style.setProperty('--tile-x', `${column * 100 / 3}%`);
+        art.style.setProperty('--tile-y', `${top * 100 / (1 - height)}%`);
         fragment.querySelector('.category').textContent = slotNames[product.slot];
         fragment.querySelector('.shop').textContent = product.shop;
         fragment.querySelector('h3').textContent = product.name;

@@ -1,4 +1,4 @@
-import { createWardrobePreview, garmentCanvas } from './wardrobe-preview.mjs?v=1';
+import { createWardrobePreview, garmentCanvas } from './wardrobe-preview.mjs?v=2';
 
 const acceptedTypes = ['image/jpeg', 'image/png', 'image/webp'];
 const maxFileSize = 12 * 1024 * 1024;
