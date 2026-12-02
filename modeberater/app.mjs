@@ -7,6 +7,7 @@ const products = new Map(catalog.map(product => [product.id, product]));
 const number = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' });
 const euros = cents => number.format(cents / 100);
 const swapLabels = { top: 'Swap top', bottom: 'Swap trousers', shoes: 'Swap shoes' };
+const budgetPresets = [...form.querySelectorAll('[data-budget]')];
 
 const state = { result: null, request: null, seen: [], busy: false, remote: false };
 
@@ -27,7 +28,11 @@ function notice(message = '') {
 function updateButtons() {
     const blockAlternatives = state.busy || changed();
     $('alternative').disabled = Boolean(blockAlternatives);
-    form.querySelector('button').disabled = state.busy;
+    form.querySelector('[type="submit"]').disabled = state.busy;
+    for (const button of budgetPresets) {
+        button.disabled = state.busy;
+        button.setAttribute('aria-pressed', String(Number(button.dataset.budget) === $('budget').valueAsNumber));
+    }
     for (const button of $('outfit').querySelectorAll('button')) button.disabled = Boolean(blockAlternatives);
     $('results').setAttribute('aria-busy', String(state.busy));
 }
@@ -39,14 +44,19 @@ function render(result, source = '') {
     if (!result) return;
 
     $('look-price').textContent = euros(result.total);
+    const remaining = state.request.budget - result.total;
+    $('budget-status').textContent = remaining ? `${euros(remaining)} under budget` : 'At your budget';
     $('look-meta').textContent = `${occasions[state.request.occasion]} · ${styles[state.request.style]} · Budget ${euros(state.request.budget)}${source ? ` · ${source}` : ''}`;
     $('reason').textContent = result.reason;
     for (const id of result.itemIds) {
         const product = products.get(id);
         const fragment = $('product-card').content.cloneNode(true);
         const art = fragment.querySelector('.card-image');
-        art.style.setProperty('--tile-x', `${(product.illustration % 4) * 100 / 3}%`);
-        art.style.setProperty('--tile-y', `${Math.floor(product.illustration / 4) * 50}%`);
+        const expanded = product.illustration >= 12;
+        const tile = expanded ? product.illustration - 12 : product.illustration;
+        art.classList.toggle('expanded', expanded);
+        art.style.setProperty('--tile-x', `${(tile % 4) * 100 / 3}%`);
+        art.style.setProperty('--tile-y', `${Math.floor(tile / 4) * 100 / (expanded ? 3 : 2)}%`);
         fragment.querySelector('.category').textContent = slotNames[product.slot];
         fragment.querySelector('.shop').textContent = product.shop;
         fragment.querySelector('h3').textContent = product.name;
@@ -90,8 +100,10 @@ async function ask(request) {
     return { answer: recommend(request), source: '' };
 }
 
-function feedbackFor(error) {
-    if (error.code === 'no-more') return 'You have seen every outfit that matches these preferences.';
+function feedbackFor(error, action) {
+    if (error.code === 'no-more') return action === 'swap'
+        ? 'You have seen all the available replacements for this item.'
+        : 'You have seen every outfit that matches these preferences.';
     if (error.code === 'no-swap') {
         return error.minimum ? `With the other two items kept, the cheapest alternative brings the total to ${euros(error.minimum)}.`
             : 'There is no suitable replacement for this item in the catalog.';
@@ -104,11 +116,11 @@ async function run(action, slot) {
     if (state.busy) return;
     const request = action === 'look' ? readForm() : state.request;
     if (!request) return;
-    if (action === 'look') state.seen = [];
+    const history = changed() ? [] : state.seen;
     const payload = {
         ...request,
+        previous: history,
         ...(action === 'swap' ? { action, slot, current: state.result.itemIds } : {}),
-        ...(action === 'alternate' ? { previous: state.seen } : {}),
     };
 
     state.busy = true;
@@ -118,14 +130,14 @@ async function run(action, slot) {
         const { answer, source } = await ask(payload);
         if (answer.ok) {
             state.request = request;
-            state.seen.push(answer.key);
+            state.seen = [...history, answer.key];
             render(answer, source);
             if (slot) {
                 notice(`${slotNames[slot]} swapped. New total ${euros(answer.total)}.`);
             }
         } else {
-            if (action === 'look') render(null);
-            notice(feedbackFor(answer));
+            if (action === 'look' && answer.code !== 'no-more') render(null);
+            notice(feedbackFor(answer, action));
         }
     } finally {
         state.busy = false;
@@ -142,7 +154,14 @@ form.addEventListener('input', () => {
     if (!state.busy) notice(changed() && state.result ? 'Select “Suggest an outfit” to apply your new preferences.' : '');
     updateButtons();
 });
+for (const button of budgetPresets) {
+    button.addEventListener('click', () => {
+        $('budget').value = button.dataset.budget;
+        form.requestSubmit();
+    });
+}
 $('alternative').addEventListener('click', () => run('alternate'));
+$('catalog-size').textContent = `${catalog.length} items across ${new Set(catalog.map(product => product.shop)).size} shops.`;
 
 if (['127.0.0.1', 'localhost'].includes(location.hostname)) {
     try {

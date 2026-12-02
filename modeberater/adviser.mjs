@@ -30,7 +30,33 @@ export function createAdviser(products) {
             }
         }
 
-        return results.sort((a, b) => b.score - a.score || a.total - b.total || a.key.localeCompare(b.key));
+        return results;
+    }
+
+    function choose(available, budget, previous, swapping) {
+        const history = Array.isArray(previous) ? previous.filter(key => typeof key === 'string') : [];
+        const seen = new Set(history);
+        const unseen = available.filter(outfit => !seen.has(outfit.key));
+        if (!unseen.length) return null;
+
+        const last = new Set((history.at(-1) ?? '').split('|'));
+        const varied = swapping ? [] : unseen.filter(outfit => outfit.items.filter(item => last.has(item.id)).length <= 1);
+        const recentUses = new Map();
+        for (const key of history.slice(-6)) {
+            for (const id of key.split('|')) recentUses.set(id, (recentUses.get(id) ?? 0) + 1);
+        }
+
+        const target = budget * 0.8;
+        function rank(outfit) {
+            const budgetFit = Math.max(0, 1 - Math.abs(outfit.total - target) / target);
+            const repeats = outfit.items.reduce((count, item) => count + (recentUses.get(item.id) ?? 0), 0);
+            return outfit.score + budgetFit * 24 - repeats * 1.5;
+        }
+
+        const choices = varied.length ? varied : unseen;
+        return choices
+            .map(outfit => ({ outfit, rank: rank(outfit) }))
+            .sort((a, b) => b.rank - a.rank || a.outfit.total - b.outfit.total || a.outfit.key.localeCompare(b.outfit.key))[0].outfit;
     }
 
     function recommend(raw = {}) {
@@ -62,8 +88,7 @@ export function createAdviser(products) {
             return { ok: false, code: excluded ? 'no-swap' : 'no-outfit', minimum: Number.isFinite(lowest) ? lowest : null };
         }
 
-        const past = new Set(Array.isArray(previous) ? previous.slice(-64).filter(key => typeof key === 'string') : []);
-        const choice = available.find(outfit => !past.has(outfit.key));
+        const choice = choose(available, budget, previous, action === 'swap');
         if (!choice) return { ok: false, code: 'no-more' };
 
         const [top, bottom, shoes] = choice.items;
