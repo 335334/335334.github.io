@@ -1,9 +1,11 @@
 import { catalog } from './catalog.mjs?v=2';
 import { occasions, recommend, slotNames, slots, styles } from './adviser.mjs?v=2';
+import { mountTryOn } from './try-on.mjs?v=2';
 
 const $ = id => document.getElementById(id);
 const form = $('brief');
 const products = new Map(catalog.map(product => [product.id, product]));
+const tryOn = mountTryOn(products);
 const number = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' });
 const euros = cents => number.format(cents / 100);
 const swapLabels = { top: 'Swap top', bottom: 'Swap trousers', shoes: 'Swap shoes' };
@@ -82,6 +84,7 @@ function updateButtons() {
 
 function render(result, source = '') {
     state.result = result;
+    tryOn.setOutfit(result?.itemIds ?? []);
     for (const id of ['total', 'reason', 'look-meta', 'alternative']) $(id).hidden = !result;
     $('outfit').replaceChildren();
     if (!result) return;

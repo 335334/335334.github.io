@@ -106,6 +106,22 @@ h2 { font-size: clamp(1.85rem, 3.6vw, 3.1rem); line-height: 1.03; letter-spacing
 .comparison-products li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .04rem .42rem; padding-block: .43rem; border-top: 1px solid var(--trim); font-size: .85rem; }
 .comparison-products a { color: var(--plum); text-underline-offset: .16em; }
 .comparison-products span { color: var(--muted); white-space: nowrap; }
+.try-on-file { position: relative; display: inline-flex; align-items: center; min-height: 2.6rem; padding: .54rem .72rem; color: var(--plum); background: var(--surface); border: 1px solid #bb9e99; border-radius: .2rem; font-size: .88rem; font-weight: 650; }
+.try-on-file:focus-within { outline: 2px solid #845647; outline-offset: 3px; }
+.try-on-file:hover { background: #f0e2d5; }
+.try-on-file input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.try-on-file input:disabled { cursor: wait; }
+.try-on .try-on-outfit { color: var(--plum); font-weight: 650; }
+.try-on-status:empty { display: none; }
+.try-on .try-on-status { padding: .5rem .65rem; background: #eee1d5; }
+.try-on-adjustments { margin-top: .75rem; padding: .58rem .7rem; border: 1px solid var(--trim); color: var(--plum); font-size: .88rem; }
+.try-on-adjustments summary { cursor: pointer; font-weight: 650; }
+.try-on-adjustments label { display: grid; grid-template-columns: minmax(4.5rem, .45fr) minmax(0, 1fr); align-items: center; gap: .45rem; margin-top: .48rem; }
+.try-on-adjustments input { min-width: 0; width: 100%; accent-color: var(--plum); }
+.try-on-images figure { margin: 0; min-width: 0; background: var(--surface); border: 1px solid var(--trim); }
+.try-on-images img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: contain; background: #eee1d5; }
+.try-on-images figcaption { padding: .7rem; color: var(--plum); font-size: .88rem; }
+.try-on-images figcaption a { display: inline-block; margin-top: .3rem; text-underline-offset: .2em; }
 
 .product-note { padding: .85rem 0 1.25rem; margin-top: 1.7rem; border-top: 1px solid var(--trim); color: var(--muted); font-size: .875rem; }
 .product-note p + p { margin-top: .32rem; }

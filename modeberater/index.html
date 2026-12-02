@@ -6,8 +6,8 @@
     <meta name="description" content="Find an outfit for your occasion, style and budget, then compare two styled examples with direct product links.">
     <meta name="theme-color" content="#f6f1e9">
     <title>Outfit Adviser · What to wear?</title>
-    <link rel="stylesheet" href="styles.css?v=3">
-    <script type="module" src="app.mjs?v=3"></script>
+    <link rel="stylesheet" href="styles.css?v=5">
+    <script type="module" src="app.mjs?v=5"></script>
 </head>
 <body>
     <header class="top">
@@ -68,8 +68,49 @@
                 <div class="result-actions">
                     <button id="alternative" type="button" class="secondary" hidden>Suggest another look</button>
                     <a href="#compare">Compare example looks</a>
+                    <a href="#try-on">Try on with your photo</a>
                 </div>
             </section>
+        </section>
+
+        <section id="try-on" class="comparison try-on" aria-labelledby="try-on-title" data-endpoint="">
+            <div class="comparison-intro">
+                <h2 id="try-on-title">Try on with your photo</h2>
+                <p>Choose your outfit above and add a front-facing photo. The 2D preview layers clothing illustrations over your photo in this browser.</p>
+                <form>
+                    <label class="try-on-file">
+                        <span>Choose photo</span>
+                        <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" aria-describedby="try-on-privacy">
+                    </label>
+                    <p class="try-on-outfit"></p>
+                    <p id="try-on-privacy">For the full look, use a photo that shows your shoes. Your photo stays on this device in 2D mode.</p>
+                    <button class="primary" type="submit" data-provider="browser" disabled>Generate 2D preview</button>
+                    <button class="secondary" type="submit" data-provider="gemini" hidden disabled>Generate with Gemini</button>
+                    <p class="try-on-gemini-note" hidden>Generate with Gemini sends your photo and the garment references to Google Gemini.</p>
+                    <button class="secondary" type="reset" disabled>Clear photo</button>
+                </form>
+                <p class="try-on-status" role="status" aria-live="polite"></p>
+                <details class="try-on-adjustments" hidden>
+                    <summary>Adjust placement</summary>
+                    <label>Horizontal <input type="range" min="-30" max="30" value="0"></label>
+                    <label>Vertical <input type="range" min="-30" max="30" value="0"></label>
+                    <label>Scale <input type="range" min="60" max="155" value="100"></label>
+                </details>
+            </div>
+            <div class="comparison-looks try-on-images">
+                <figure class="try-on-original" hidden>
+                    <img alt="Your original photo">
+                    <figcaption>Your photo</figcaption>
+                </figure>
+                <figure class="try-on-result" hidden>
+                    <img alt="Style preview of your selected outfit">
+                    <figcaption>
+                        <strong>AI style preview</strong>
+                        <p class="try-on-preview-items"></p>
+                        <a download>Download preview</a>
+                    </figcaption>
+                </figure>
+            </div>
         </section>
 
         <section id="compare" class="comparison" aria-labelledby="compare-title">
