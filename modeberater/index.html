@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Finde ein Outfit nach Anlass, Stil und Budget mit Links zu den konkreten Produkten.">
+    <meta name="theme-color" content="#f6f1e9">
+    <title>Modeberater · Outfit nach Anlass</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="app.mjs"></script>
+</head>
+<body>
+    <header class="top">
+        <div class="shell top-inner">
+            <a class="wordmark" href="./">Modeberater<span aria-hidden="true">.</span></a>
+            <nav aria-label="Seitennavigation"><a href="#beratung">Outfit-Beratung</a><a href="#produktdaten">Produktdaten</a></nav>
+        </div>
+    </header>
+
+    <main class="shell">
+        <section class="hero" aria-labelledby="page-title">
+            <div class="hero-copy">
+                <h1 id="page-title">Was ziehe<br>ich an?</h1>
+                <p>Ein Look für deinen Anlass. Mit Preisen und direkten Links zu den Shops.</p>
+                <a class="hero-link" href="#beratung">Outfit zusammenstellen</a>
+            </div>
+            <img class="hero-image" src="editorial.png" alt="Editorial-Aufnahme eines Mannes in brauner Jacke und heller Strickware" fetchpriority="high">
+        </section>
+
+        <section id="beratung" class="studio" aria-label="Outfit-Beratung">
+            <form id="brief" class="brief">
+                <h2>Dein Anlass</h2>
+                <label for="occasion">Wofür suchst du einen Look?</label>
+                <select id="occasion" name="occasion">
+                    <option value="dinner" selected>Abendessen</option>
+                    <option value="office">Büro</option>
+                    <option value="everyday">Alltag</option>
+                </select>
+
+                <label for="style">Welcher Stil passt zu dir?</label>
+                <select id="style" name="style">
+                    <option value="minimal" selected>Schlicht</option>
+                    <option value="casual">Lässig</option>
+                    <option value="refined">Elegant</option>
+                </select>
+
+                <label for="budget">Maximales Budget</label>
+                <div class="budget-input">
+                    <input id="budget" name="budget" type="number" value="150" min="1" max="2500" step="0.01" required>
+                    <span aria-hidden="true">€</span>
+                </div>
+                <button type="submit" class="primary">Outfit vorschlagen</button>
+            </form>
+
+            <section id="results" class="results" aria-labelledby="look-title">
+                <div class="result-heading">
+                    <div><h2 id="look-title">Dein Outfit</h2><p id="look-meta" class="look-meta" hidden></p></div>
+                    <div id="total" class="total" hidden><span>Gesamtpreis</span><strong id="look-price"></strong><small>zzgl. Versand</small></div>
+                </div>
+                <p id="notice" class="notice" role="status" hidden></p>
+                <div id="outfit" class="outfit-grid"></div>
+                <p id="reason" class="reason" hidden></p>
+                <button id="alternative" type="button" class="secondary" hidden>Neuen Look vorschlagen</button>
+            </section>
+        </section>
+
+        <footer id="produktdaten" class="product-note">
+            <p><strong>Zu den Produktdaten.</strong> Kuratierte Herrenmode. Die Kleidungsbilder sind Stilillustrationen. Preise sind Katalogwerte aus der Recherche vom 2. Dezember 2026. Aktuelle Preise, Größen und Verfügbarkeit stehen auf den verlinkten Shopseiten.</p>
+            <p>Abschlussprojekt Frontiers of AI <span aria-hidden="true">·</span> <a href="modeberater-workflow.json" download>n8n-Workflow herunterladen</a></p>
+        </footer>
+    </main>
+
+    <template id="product-card">
+        <article class="card">
+            <div class="card-image" aria-hidden="true"></div>
+            <div class="card-content">
+                <div class="card-meta"><span class="category"></span><span class="shop"></span></div>
+                <h3></h3>
+                <div class="card-line"><span class="colour"></span><strong class="card-price"></strong></div>
+                <a class="shop-link" target="_blank" rel="noopener noreferrer">Zum Produkt</a>
+                <button class="swap" type="button"></button>
+            </div>
+        </article>
+    </template>
+</body>
+</html>
