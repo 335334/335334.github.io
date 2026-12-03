@@ -258,6 +258,7 @@
         }
 
         .gallery-item {
+            scroll-margin-top: 5rem;
             background: rgba(255, 255, 255, 0.98);
             border-radius: 20px;
             overflow: hidden;
@@ -294,15 +295,20 @@
             margin-bottom: 0.5rem;
         }
 
+        .gallery-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem 1rem;
+        }
+
         .demo-link {
             display: inline-flex;
             align-items: center;
             gap: 6px;
             font-size: 0.85rem;
-            color: #caa4a4;
+            color: #574571;
             font-weight: 600;
             text-decoration: none;
-            word-break: break-all;
         }
 
         .demo-link:hover {
@@ -597,6 +603,10 @@
             // Generate images for this unit (dynamically detect how many exist), then render
             generateImages().then(() => {
                 renderGallery();
+                const anchor = window.location.hash.slice(1);
+                if (/^unit\d+_\d+$/.test(anchor)) {
+                    document.getElementById(anchor)?.scrollIntoView();
+                }
             });
 
             // Fetch the live unit names in the background and re-render the title/
@@ -719,7 +729,8 @@
 
         // Read URL{N}_{i}.txt (if present)
         // Line 1: replaces the unit name normally shown under the image
-        // Line 2 (optional): a demo URL, shown on the next line as a clickable link
+        // Line 2: evidence URL. Line 3 (optional): demo URL.
+        // Older notes can still use their second line for a demo URL.
         function loadImageNote(unitNum, index) {
             return fetch(`URL/URL${unitNum}_${index}.txt`)
                 .then(response => {
@@ -728,9 +739,14 @@
                 })
                 .then(text => {
                     const lines = text.split('\n').map(l => l.trim()).filter(l => l.length > 0);
-                    const note = {};
-                    if (lines[0]) note.caption = lines[0];
-                    if (lines[1]) note.demoUrl = lines[1];
+                    const note = { caption: lines[0] };
+                    const evidenceUrl = new URL(`unit.html?unit=${unitNum}#unit${unitNum}_${index}`, window.location.href).href;
+                    if (lines[1] === evidenceUrl) {
+                        note.evidenceUrl = evidenceUrl;
+                        if (lines[2]) note.demoUrl = lines[2];
+                    } else if (lines[1]) {
+                        note.demoUrl = lines[1];
+                    }
                     return note;
                 })
                 .catch(() => null);
@@ -793,6 +809,7 @@
                 const note = await loadImageNote(currentUnit, image.index);
                 if (note) {
                     if (note.caption) image.caption = note.caption;
+                    if (note.evidenceUrl) image.evidenceUrl = note.evidenceUrl;
                     if (note.demoUrl) image.demoUrl = note.demoUrl;
                 }
             }));
@@ -806,19 +823,21 @@
             galleryGrid.innerHTML = images.map((image, index) => {
                 const fileName = image.src.split('/').pop().replace(/\.[^.]+$/, '');
                 const captionText = image.caption || unit.name;
-                const demoLinkHtml = image.demoUrl
-                    ? `<a href="${image.demoUrl}" target="_blank" rel="noopener" class="demo-link" onclick="event.stopPropagation()">
-                           <i class="fas fa-external-link-alt"></i> ${image.demoUrl}
-                       </a>`
+                const itemId = image.index ? ` id="unit${currentUnit}_${image.index}"` : '';
+                const evidenceLink = image.evidenceUrl
+                    ? `<a href="${image.evidenceUrl}" class="demo-link" onclick="event.stopPropagation()">View evidence</a>`
+                    : '';
+                const demoLink = image.demoUrl
+                    ? `<a href="${image.demoUrl}" target="_blank" rel="noopener" class="demo-link" onclick="event.stopPropagation()">Open demo</a>`
                     : '';
 
                 return `
-                    <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#imageModal" onclick="showImage(${index})">
+                    <div class="gallery-item"${itemId} data-bs-toggle="modal" data-bs-target="#imageModal" onclick="showImage(${index})">
                         <img src="${image.src}" alt="Unit ${currentUnit} - Image ${index + 1}">
                         <div class="gallery-overlay">
                             <h5>${fileName}</h5>
                             <p>${captionText}</p>
-                            ${demoLinkHtml}
+                            ${evidenceLink || demoLink ? `<div class="gallery-links">${evidenceLink}${demoLink}</div>` : ''}
                         </div>
                     </div>
                 `;

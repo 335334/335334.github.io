@@ -10,6 +10,10 @@ Choose a look first. In the Canvas Photo Studio, use the built-in sample photo t
 
 [Browser demo with 2D preview](https://335334.github.io/modeberater/) · [View the Unit 6 gallery](https://335334.github.io/unit.html?unit=6)
 
+## Assignment evidence
+
+[Unit 1](https://335334.github.io/unit.html?unit=1) · [Unit 2](https://335334.github.io/unit.html?unit=2) · [Unit 3](https://335334.github.io/unit.html?unit=3) · [Unit 4](https://335334.github.io/unit.html?unit=4) · [Unit 5](https://335334.github.io/unit.html?unit=5) · [Unit 6](https://335334.github.io/unit.html?unit=6)
+
 This repository is the course website for **MMI5194**, taught by **Prof. Pin Luarn**
 at the **Pforzheim University MBA program**, Winter Term 2026.
 
@@ -31,7 +35,7 @@ and serves two purposes:
 |---|---|
 | Home / instructor profile | <https://drluarn.github.io/> |
 | Student portfolio directory | <https://drluarn.github.io/student.html> |
-| Unit detail pages | <https://drluarn.github.io/unit.html?unit=1> … `?unit=6` |
+| Unit galleries | [Open the assignment evidence](#assignment-evidence) |
 | Perception AI demo hub | <https://drluarn.github.io/perception_demo.html> |
 | MediaPipe "Info Wall" demo | <https://drluarn.github.io/mediapipeCC.html> |
 | Interactive 3D course map | <https://drluarn.github.io/course_islands.html> |
@@ -94,8 +98,8 @@ and serves two purposes:
     same, current unit list regardless of whose repo it's hosted on),
   - auto-detects however many `pic/unit{N}_{i}.*` images exist for that unit
     (accepts `.jpg`/`.JPG`/`.jpeg`/`.JPEG`/`.png`/`.PNG`),
-  - reads an optional caption/demo-link from the matching `URL/URL{N}_{i}.txt`
-    file for each image,
+  - reads the caption, evidence link and any demo link from the matching
+    `URL/URL{N}_{i}.txt` file for each image,
   - has Prev/Next unit navigation and left/right arrow-key shortcuts.
 
 - **`style.css`** — The shared visual theme (deep navy/purple gradient with a
@@ -132,10 +136,11 @@ and serves two purposes:
   `URL/URL1_1.txt` describes `pic/unit1_1.*`). Format:
   ```
   <caption text>
+  <evidence URL in the corresponding unit gallery>
   <optional demo URL>
   ```
-  The first line replaces the image's caption; the second line (optional)
-  becomes a clickable "demo" link under the image.
+  The evidence URL opens the unit gallery at the assignment. The demo URL,
+  when present, appears as a separate link under the image.
 
 - **`p1/`** — Photos for the **Photo Gallery** section on `student.html`,
   named `p1.jpg`, `p2.jpg`, … (any of `.jpg/.JPG/.jpeg/.JPEG/.png/.PNG`).
