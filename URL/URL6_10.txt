@@ -1,3 +1,3 @@
-Extra Credit 6.10 · HydroLume: A Quiet Reminder. An eight-second product concept video generated from text in Google Flow, adapted from the course storyboard’s second scene. The image shows three frames from the exported clip.
+Extra Credit 6.10 · Outfit Adviser: Fitting Room. An eight-second Google Flow video uses the illustrated reference from the Outfit Adviser (Office, Refined, €175 budget). The model adjusts the cream shirt and turns to check the fit of the shirt and greige trousers. The evidence image includes the original outfit board with all three items, including the black lace-up shoes.
 https://335334.github.io/unit.html?unit=6#unit6_10
-https://335334.github.io/assets/unit6_10-hydrolume.mp4
+https://335334.github.io/assets/unit6_10-outfit-try-on.mp4
