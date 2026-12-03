@@ -4,7 +4,7 @@
 
 Choose an occasion, style and budget to get a complete outfit with direct product links. Individual items can be swapped while keeping the rest of the outfit.
 
-[Open Outfit Adviser in Gemini Canvas](https://share.gemini.google/XLU4E1mlgZPF) (Google account)
+[Open the Outfit Adviser demo](https://335334.github.io/modeberater/outfit-adviser.html) (opens Gemini Canvas, Google account required)
 
 Choose a look first. In the Canvas Photo Studio, use the built-in sample photo to try the recommended outfit.
 
