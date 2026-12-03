@@ -1,3 +1,3 @@
-Extra Credit 6.10 · Outfit Adviser: Fitting Room. An eight-second Google Flow video uses the illustrated reference from the Outfit Adviser (Office, Refined, €175 budget). The model adjusts the cream shirt and turns to check the fit of the shirt and greige trousers. The evidence image includes the original outfit board with all three items, including the black lace-up shoes.
+Extra Credit 6.10 · Outfit Adviser: Fitting Room. The eight-second clip was generated in Google Flow using the Adviser’s illustrated Office · Refined look (€175 budget). The screenshot pairs three frames from the clip with the source illustration. The cream shirt and greige trousers are visible in the clip. The black lace-up shoes appear on the reference board.
 https://335334.github.io/unit.html?unit=6#unit6_10
 https://335334.github.io/assets/unit6_10-outfit-try-on.mp4
