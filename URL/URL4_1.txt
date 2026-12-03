@@ -1,2 +1,2 @@
 Assignment 4.1 - Local Ollama workflow with course image, full command and response
-https://335334.github.io/
+https://335334.github.io/unit.html?unit=4#unit4_1
