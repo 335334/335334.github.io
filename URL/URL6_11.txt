@@ -1,3 +1,3 @@
-Outfit Adviser recommends looks from 44 items across nine shops and supports budget filters, individual item swaps and product links. The screenshot shows a €139.97 office look and a 2D preview generated in the browser with a synthetic sample photo. Open the public HTML demo without signing in. The site also links to the optional Gemini Canvas version.
+Outfit Adviser recommends looks from 44 items across nine shops. In Gemini Canvas, its Photo Studio generates an image of the sample person wearing the selected outfit. Sign in with a Google account and choose Use sample photo, then Generate outfit photo.
 https://335334.github.io/unit.html?unit=6#unit6_11
-https://335334.github.io/modeberater/index.html
+https://share.gemini.google/XLU4E1mlgZPF

@@ -4,11 +4,11 @@
 
 Choose an occasion, style and budget to get a complete outfit with direct product links. Individual items can be swapped while keeping the rest of the outfit.
 
-[Open the Outfit Adviser HTML demo](https://335334.github.io/modeberater/index.html) (no sign-in required)
+[Open Outfit Adviser in Gemini Canvas](https://share.gemini.google/XLU4E1mlgZPF) (Google account required)
 
-Choose an occasion, style and budget for a recommendation. Under **Try on with your photo**, choose a front-facing photo and select **Generate 2D preview**.
+In the Photo Studio, select **Use sample photo** and then **Generate outfit photo**. Gemini generates a preview of the recommended look on the sample person. To try your own photo, open a private copy in Gemini Canvas.
 
-[View the final project evidence](https://335334.github.io/unit.html?unit=6#unit6_11) · [Optional Gemini Canvas version (Google account required)](https://335334.github.io/modeberater/outfit-adviser.html)
+[View the assignment 6.11 entry](https://335334.github.io/unit.html?unit=6#unit6_11)
 
 ## Assignment evidence
 

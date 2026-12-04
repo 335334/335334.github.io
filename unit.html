@@ -274,6 +274,10 @@
             border-color: #caa4a4;
         }
 
+        .gallery-project {
+            cursor: auto;
+        }
+
         .gallery-item img {
             width: 100%;
             height: 250px;
@@ -780,6 +784,14 @@
             );
 
             for (const { i, src } of checks) {
+                // Keep the final project link available before a screenshot is added.
+                if (!src && currentUnit === 6 && i === 11) {
+                    const note = await loadImageNote(currentUnit, i);
+                    if (note?.demoUrl) {
+                        images.push({ src: null, index: i, title: 'Outfit Adviser (6.11)', ...note });
+                    }
+                    continue;
+                }
                 if (!src) continue;
                 images.push({
                     src: src,
@@ -805,7 +817,7 @@
 
             // For each existing image, check whether a matching URL{N}_{i}.txt note file exists
             await Promise.all(images.map(async (image) => {
-                if (!image.index) return; // skip the no.jpg placeholder
+                if (!image.index || !image.src) return;
                 const note = await loadImageNote(currentUnit, image.index);
                 if (note) {
                     if (note.caption) image.caption = note.caption;
@@ -821,9 +833,21 @@
             const unit = unitInfo[currentUnit];
 
             galleryGrid.innerHTML = images.map((image, index) => {
-                const fileName = image.src.split('/').pop().replace(/\.[^.]+$/, '');
                 const captionText = image.caption || unit.name;
                 const itemId = image.index ? ` id="unit${currentUnit}_${image.index}"` : '';
+                if (!image.src) {
+                    return `
+                        <article class="gallery-item gallery-project"${itemId}>
+                            <div class="gallery-overlay">
+                                <h5>${image.title}</h5>
+                                <p>${captionText}</p>
+                                <a href="${image.demoUrl}" target="_blank" rel="noopener" class="demo-link">Open in Gemini Canvas</a>
+                            </div>
+                        </article>
+                    `;
+                }
+
+                const fileName = image.src.split('/').pop().replace(/\.[^.]+$/, '');
                 const evidenceLink = image.evidenceUrl
                     ? `<a href="${image.evidenceUrl}" class="demo-link" onclick="event.stopPropagation()">View evidence</a>`
                     : '';
