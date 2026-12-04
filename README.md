@@ -8,7 +8,9 @@ Choose an occasion, style and budget to get a complete outfit with direct produc
 
 In the Photo Studio, select **Use sample photo** and then **Generate outfit photo**. Gemini generates a preview of the recommended look on the sample person. To try your own photo, open a private copy in Gemini Canvas.
 
-[View the assignment 6.11 entry](https://335334.github.io/unit.html?unit=6#unit6_11)
+The recorded run used the built-in editorial sample photo in the original Gemini Canvas session. The **Office · Refined** look cost **€139.97** with a **€175** budget.
+
+[View assignment 6.11 and the generated fitting](https://335334.github.io/unit.html?unit=6#unit6_11) · [See the outfit selection](pic/unit6_11-outfit.jpg)
 
 ## Assignment evidence
 

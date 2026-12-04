@@ -1,3 +1,3 @@
-Outfit Adviser recommends looks from 44 items across nine shops. In Gemini Canvas, its Photo Studio generates an image of the sample person wearing the selected outfit. Sign in with a Google account and choose Use sample photo, then Generate outfit photo.
+Outfit Adviser in Gemini Canvas. Office · Refined outfit: €139.97 of a €175 budget. Left: built-in editorial sample photo. Right: Gemini-generated fitting using the sample and the recommended garment references.
 https://335334.github.io/unit.html?unit=6#unit6_11
 https://share.gemini.google/XLU4E1mlgZPF
